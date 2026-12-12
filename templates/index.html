@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% from "_macros.html" import card, section_head with context %}
+{% block title %}ISYE Premium Perfume | More than a scent. It's you.{% endblock %}
+{% block description %}Discover ISYE Premium Perfume: men's and women's fragrances in 30ml, 50ml and 100ml, plus custom mixes on request. Order through WhatsApp.{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <h1>MORE THAN A SCENT. IT'S YOU.</h1>
+      <span class="rule rule-left" aria-hidden="true"></span>
+      <p class="hero-sub">Discover fragrances that express your identity, elevate your presence, and leave a lasting impression.</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="{{ url_for('men') }}">EXPLORE MEN</a>
+        <a class="btn btn-outline" href="{{ url_for('women') }}">EXPLORE WOMEN</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      {% if hero_image %}
+        <img src="{{ url_for('static', filename=hero_image) }}" alt="ISYE Premium Perfume" width="900" height="1100">
+      {% else %}
+      <svg viewBox="0 0 400 520" role="img" aria-label="Illustration of a perfume bottle">
+        <defs>
+          <radialGradient id="glow" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#C6A15B" stop-opacity=".22"/><stop offset="1" stop-color="#C6A15B" stop-opacity="0"/></radialGradient>
+        </defs>
+        <ellipse cx="200" cy="250" rx="190" ry="240" fill="url(#glow)"/>
+        <ellipse cx="200" cy="474" rx="130" ry="10" fill="#C6A15B" fill-opacity=".14"/>
+        <rect x="168" y="46" width="64" height="62" rx="3" fill="#141414" stroke="#C6A15B" stroke-width="1.4"/>
+        <rect x="186" y="108" width="28" height="26" fill="#141414" stroke="#C6A15B" stroke-width="1.4"/>
+        <rect x="96" y="134" width="208" height="334" rx="10" fill="#101010" stroke="#C6A15B" stroke-width="1.4"/>
+        <rect x="108" y="146" width="184" height="310" rx="6" fill="none" stroke="#E3C98B" stroke-opacity=".25"/>
+        <rect x="132" y="232" width="136" height="124" fill="none" stroke="#C6A15B" stroke-opacity=".7"/>
+        <text x="200" y="294" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="38" font-weight="600" fill="#E3C98B" letter-spacing="6">ISYE</text>
+        <text x="200" y="322" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="8.5" fill="#AAA6A0" letter-spacing="3.4">PREMIUM PERFUME</text>
+      </svg>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="featured">
+  <div class="wrap">
+    {{ section_head("DISCOVER YOUR SIGNATURE") }}
+    <div class="grid">{% for p in featured %}{{ card(p) }}{% endfor %}</div>
+  </div>
+</section>
+
+<section class="section section-alt" id="men">
+  <div class="wrap">
+    {{ section_head("FOR HIM") }}
+    <div class="grid">{% for p in men %}{{ card(p) }}{% endfor %}</div>
+  </div>
+</section>
+
+<section class="section" id="women">
+  <div class="wrap">
+    {{ section_head("FOR HER") }}
+    <div class="grid">{% for p in women %}{{ card(p) }}{% endfor %}</div>
+  </div>
+</section>
+
+<section class="section section-alt" id="story">
+  <div class="wrap story reveal">
+    <h2>THE ART OF YOUR PRESENCE</h2>
+    <span class="rule" aria-hidden="true"></span>
+    <p>At ISYE, fragrance is more than a finishing touch. It is an expression of personality, confidence, and individuality. Discover a scent that feels uniquely yours.</p>
+  </div>
+</section>
+
+<section class="section custom" id="custom">
+  <div class="wrap story reveal">
+    <h2>CREATE YOUR OWN SIGNATURE</h2>
+    <span class="rule" aria-hidden="true"></span>
+    <p>Looking for a unique combination? Custom fragrance mixes are available upon request.</p>
+    <a class="btn btn-gold" href="{{ custom_wa_link }}" target="_blank" rel="noopener">ASK ABOUT CUSTOM MIXES</a>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% from "_macros.html" import card with context %}
+{% block content %}
+<section class="page-head wrap">
+  <h1>{% block heading %}{% endblock %}</h1>
+  <span class="rule" aria-hidden="true"></span>
+  <p class="lede">{% block lede %}{% endblock %}</p>
+  <div class="tools">
+    <nav class="tabs" aria-label="Collections">
+      <a href="{{ url_for('men') }}" {% if active == 'men' %}aria-current="page"{% endif %}>Men</a>
+      <a href="{{ url_for('women') }}" {% if active == 'women' %}aria-current="page"{% endif %}>Women</a>
+    </nav>
+    <label class="search">
+      <span class="sr-only">Search perfumes</span>
+      <input type="search" placeholder="Search perfumes" data-search autocomplete="off">
+    </label>
+  </div>
+</section>
+<section class="section-tight wrap">
+  <p class="count" aria-live="polite"><span data-count>{{ products|length }}</span> fragrances</p>
+  <div class="grid" data-grid>{% for p in products %}{{ card(p, eager=loop.index <= 4) }}{% endfor %}</div>
+  <p class="empty" data-empty hidden>No perfume matches your search. Try another name.</p>
+</section>
+{% endblock %}

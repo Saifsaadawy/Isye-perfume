@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Page not found | ISYE Premium Perfume{% endblock %}
+{% block description %}The page you are looking for does not exist.{% endblock %}
+{% block content %}
+<section class="wrap notfound">
+  <h1>PAGE NOT FOUND</h1>
+  <span class="rule" aria-hidden="true"></span>
+  <p>This perfume or page does not exist. Head back to the collection to find your scent.</p>
+  <div class="hero-actions">
+    <a class="btn btn-gold" href="{{ url_for('men') }}">EXPLORE MEN</a>
+    <a class="btn btn-outline" href="{{ url_for('women') }}">EXPLORE WOMEN</a>
+  </div>
+</section>
+{% endblock %}

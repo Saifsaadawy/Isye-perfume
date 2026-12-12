@@ -1,0 +1,20 @@
+{% extends "admin/layout.html" %}
+{% block title %}تسجيل الدخول{% endblock %}
+{% block body %}
+<main class="a-login">
+  <p class="a-brand">ISYE</p>
+  <h1>لوحة التحكم</h1>
+  {% if unconfigured %}
+    <p class="a-msg a-error" role="alert">لسه ما اتحددش باسورد للأدمن. من التيرمنال شغّل:<br><code dir="ltr">python manage.py set-password</code></p>
+  {% else %}
+  <form method="post" class="a-form">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    {% if error %}<p class="a-msg a-error" role="alert">{{ error }}</p>{% endif %}
+    <label>كلمة المرور
+      <input type="password" name="password" required autofocus autocomplete="current-password">
+    </label>
+    <button class="btn btn-gold btn-wide" type="submit">دخول</button>
+  </form>
+  {% endif %}
+</main>
+{% endblock %}

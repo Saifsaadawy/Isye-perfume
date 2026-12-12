@@ -1,0 +1,60 @@
+{% extends "admin/shell.html" %}
+{% block title %}المنتجات{% endblock %}
+{% block content %}
+<div class="a-top">
+  <h1 class="a-h1">المنتجات ({{ products|length }}{% if products|length != total %} من {{ total }}{% endif %})</h1>
+  <a class="btn btn-gold" href="{{ url_for('admin.add_product') }}">+ منتج جديد</a>
+</div>
+
+<form method="get" class="a-filters">
+  <label class="sr-only" for="q">بحث</label>
+  <input id="q" type="search" name="q" value="{{ q }}" placeholder="ابحث بالاسم">
+  <label class="sr-only" for="category">القسم</label>
+  <select id="category" name="category">
+    <option value="all">كل الأقسام</option>
+    <option value="men" {{ 'selected' if category == 'men' }}>رجالي</option>
+    <option value="women" {{ 'selected' if category == 'women' }}>حريمي</option>
+  </select>
+  <label class="sr-only" for="status">الحالة</label>
+  <select id="status" name="status">
+    <option value="all">كل الحالات</option>
+    <option value="published" {{ 'selected' if status == 'published' }}>منشور</option>
+    <option value="hidden" {{ 'selected' if status == 'hidden' }}>مخفي</option>
+  </select>
+  <button class="btn btn-outline btn-sm" type="submit">تطبيق</button>
+  {% if q or category != 'all' or status != 'all' %}<a class="a-link" href="{{ url_for('admin.products') }}">مسح الفلاتر</a>{% endif %}
+</form>
+
+<div class="a-table-wrap">
+  <table class="a-table">
+    <thead><tr><th>الصورة</th><th>الاسم</th><th>القسم</th><th>الأسعار 30 / 50 / 100</th><th>الحالة</th><th></th></tr></thead>
+    <tbody>
+    {% for p in products %}
+      <tr class="{{ '' if p.published else 'a-dim' }}">
+        <td><img src="{{ p.image_url }}" alt="" width="48" height="60" loading="lazy"></td>
+        <td><strong>{{ p.name }}</strong><br><small dir="ltr">{{ p.slug }}</small></td>
+        <td>{{ 'رجالي' if p.category == 'men' else 'حريمي' }}</td>
+        <td dir="ltr">{{ p.prices['30'] }} / {{ p.prices['50'] }} / {{ p.prices['100'] }}</td>
+        <td>
+          {% if p.published %}<span class="tag">منشور</span>{% else %}<span class="tag tag-off">مخفي</span>{% endif %}
+          {% if p.new %}<span class="tag">NEW</span>{% endif %}
+        </td>
+        <td class="a-row-actions">
+          <a class="btn btn-outline btn-sm" href="{{ url_for('admin.edit_product', slug=p.slug) }}">تعديل</a>
+          <form method="post" action="{{ url_for('admin.toggle_product', slug=p.slug) }}">
+            <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+            <button class="btn btn-outline btn-sm" type="submit">{{ 'إخفاء' if p.published else 'نشر' }}</button>
+          </form>
+          <form method="post" action="{{ url_for('admin.delete_product', slug=p.slug) }}" data-confirm="متأكد إنك عايز تحذف {{ p.name }}؟ مش هينفع ترجعه.">
+            <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+            <button class="btn btn-danger btn-sm" type="submit">حذف</button>
+          </form>
+        </td>
+      </tr>
+    {% else %}
+      <tr><td colspan="6" class="a-empty">مفيش منتجات مطابقة.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

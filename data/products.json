@@ -1,0 +1,258 @@
+[
+  {
+    "slug": "sauvage",
+    "name": "Sauvage",
+    "category": "men",
+    "new": false,
+    "featured": true,
+    "description": "A bold, fresh signature for the man who walks in with confidence.",
+    "notes": [],
+    "prices": {
+      "30": 300,
+      "50": 350,
+      "100": 450
+    },
+    "published": true,
+    "full_description": ""
+  },
+  {
+    "slug": "lacoste-white",
+    "name": "Lacoste White",
+    "category": "men",
+    "new": false,
+    "featured": false,
+    "description": "Clean, crisp and effortless, made for everyday elegance.",
+    "notes": [],
+    "prices": {
+      "30": 250,
+      "50": 300,
+      "100": 400
+    },
+    "published": true,
+    "full_description": ""
+  },
+  {
+    "slug": "khamrah",
+    "name": "Khamrah",
+    "category": "men",
+    "new": false,
+    "featured": true,
+    "description": "A warm, rich fragrance with an unmistakable evening presence.",
+    "notes": [],
+    "prices": {
+      "30": 300,
+      "50": 350,
+      "100": 450
+    },
+    "published": true,
+    "full_description": ""
+  },
+  {
+    "slug": "madawi",
+    "name": "Madawi",
+    "category": "men",
+    "new": false,
+    "featured": false,
+    "description": "A refined scent with a distinctive character that stays with you.",
+    "notes": [],
+    "prices": {
+      "30": 300,
+      "50": 350,
+      "100": 450
+    },
+    "published": true,
+    "full_description": ""
+  },
+  {
+    "slug": "one-million",
+    "name": "One Million",
+    "category": "men",
+    "new": false,
+    "featured": true,
+    "description": "A confident, statement-making fragrance for those who love to be noticed.",
+    "notes": [],
+    "prices": {
+      "30": 250,
+      "50": 300,
+      "100": 400
+    },
+    "published": true,
+    "full_description": ""
+  },
+  {
+    "slug": "invictus",
+    "name": "Invictus",
+    "category": "men",
+    "new": false,
+    "featured": false,
+    "description": "An energetic, assertive scent for a strong and determined presence.",
+    "notes": [],
+    "prices": {
+      "30": 250,
+      "50": 300,
+      "100": 400
+    },
+    "published": true,
+    "full_description": ""
+  },
+  {
+    "slug": "black-lexus",
+    "name": "Black Lexus",
+    "category": "men",
+    "new": false,
+    "featured": false,
+    "description": "Dark, polished and modern, a fragrance with quiet authority.",
+    "notes": [],
+    "prices": {
+      "30": 250,
+      "50": 300,
+      "100": 400
+    },
+    "published": true,
+    "full_description": ""
+  },
+  {
+    "slug": "altramil",
+    "name": "Altramil",
+    "category": "men",
+    "new": false,
+    "featured": false,
+    "description": "A smooth, versatile fragrance that fits any hour of the day.",
+    "notes": [],
+    "prices": {
+      "30": 250,
+      "50": 300,
+      "100": 400
+    },
+    "published": true,
+    "full_description": ""
+  },
+  {
+    "slug": "yara-candy",
+    "name": "Yara Candy",
+    "category": "women",
+    "new": false,
+    "featured": true,
+    "description": "A sweet, playful fragrance with a soft and charming personality.",
+    "notes": [],
+    "prices": {
+      "30": 250,
+      "50": 300,
+      "100": 400
+    },
+    "published": true,
+    "full_description": ""
+  },
+  {
+    "slug": "pomegranate-musk-burberry-her",
+    "name": "Pomegranate Musk + Burberry Her Mix",
+    "category": "women",
+    "new": false,
+    "featured": false,
+    "description": "A signature ISYE mix that blends two favorites into one distinctive scent.",
+    "notes": [],
+    "prices": {
+      "30": 280,
+      "50": 330,
+      "100": 430
+    },
+    "published": true,
+    "full_description": ""
+  },
+  {
+    "slug": "burberry-her",
+    "name": "Burberry Her",
+    "category": "women",
+    "new": false,
+    "featured": true,
+    "description": "A vibrant, feminine fragrance with a modern and joyful spirit.",
+    "notes": [],
+    "prices": {
+      "30": 250,
+      "50": 300,
+      "100": 400
+    },
+    "published": true,
+    "full_description": ""
+  },
+  {
+    "slug": "midnight",
+    "name": "Midnight",
+    "category": "women",
+    "new": false,
+    "featured": false,
+    "description": "An alluring evening fragrance for moments that deserve to be remembered.",
+    "notes": [],
+    "prices": {
+      "30": 250,
+      "50": 300,
+      "100": 400
+    },
+    "published": true,
+    "full_description": ""
+  },
+  {
+    "slug": "baccarat-rouge",
+    "name": "Baccarat Rouge",
+    "category": "women",
+    "new": true,
+    "featured": true,
+    "description": "A luminous, luxurious scent that leaves an elegant trail behind you.",
+    "notes": [],
+    "prices": {
+      "30": 300,
+      "50": 350,
+      "100": 450
+    },
+    "published": true,
+    "full_description": ""
+  },
+  {
+    "slug": "very-sexy-coconut",
+    "name": "Very Sexy Coconut",
+    "category": "women",
+    "new": true,
+    "featured": false,
+    "description": "A warm, sun-kissed fragrance with a sensual and relaxed mood.",
+    "notes": [],
+    "prices": {
+      "30": 250,
+      "50": 300,
+      "100": 400
+    },
+    "published": true,
+    "full_description": ""
+  },
+  {
+    "slug": "crazy-love",
+    "name": "Crazy Love",
+    "category": "women",
+    "new": true,
+    "featured": false,
+    "description": "A romantic, expressive scent made for confident, carefree days.",
+    "notes": [],
+    "prices": {
+      "30": 250,
+      "50": 300,
+      "100": 400
+    },
+    "published": true,
+    "full_description": ""
+  },
+  {
+    "slug": "good-girl",
+    "name": "Good Girl",
+    "category": "women",
+    "new": true,
+    "featured": false,
+    "description": "A bold and glamorous fragrance with a playful sense of contrast.",
+    "notes": [],
+    "prices": {
+      "30": 250,
+      "50": 300,
+      "100": 400
+    },
+    "published": true,
+    "full_description": ""
+  }
+]

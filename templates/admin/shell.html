@@ -1,0 +1,24 @@
+{% extends "admin/layout.html" %}
+{% block body %}
+<header class="a-nav">
+  <div class="a-nav-in">
+    <a class="a-brand" href="{{ url_for('admin.overview') }}">ISYE</a>
+    <nav aria-label="لوحة التحكم">
+      <a href="{{ url_for('admin.overview') }}" {% if request.endpoint == 'admin.overview' %}aria-current="page"{% endif %}>نظرة عامة</a>
+      <a href="{{ url_for('admin.products') }}" {% if request.endpoint in ('admin.products', 'admin.add_product', 'admin.edit_product') %}aria-current="page"{% endif %}>المنتجات</a>
+      <a href="{{ url_for('admin.settings') }}" {% if request.endpoint == 'admin.settings' %}aria-current="page"{% endif %}>الإعدادات</a>
+      <a href="{{ url_for('index') }}" target="_blank" rel="noopener">عرض الموقع</a>
+    </nav>
+    <form method="post" action="{{ url_for('admin.logout') }}">
+      <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+      <button class="a-link" type="submit">خروج</button>
+    </form>
+  </div>
+</header>
+<main class="a-wrap {% block wrapclass %}{% endblock %}">
+  {% for category, message in get_flashed_messages(with_categories=true) %}
+    <p class="a-msg {{ 'a-error' if category == 'error' else '' }}" role="{{ 'alert' if category == 'error' else 'status' }}">{{ message }}</p>
+  {% endfor %}
+  {% block content %}{% endblock %}
+</main>
+{% endblock %}

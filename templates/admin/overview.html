@@ -1,0 +1,18 @@
+{% extends "admin/shell.html" %}
+{% block title %}نظرة عامة{% endblock %}
+{% block content %}
+<h1 class="a-h1">نظرة عامة</h1>
+<div class="a-stats">
+  <div class="a-stat"><span>{{ stats.total }}</span><p>إجمالي المنتجات</p></div>
+  <div class="a-stat"><span>{{ stats.published }}</span><p>منشور</p></div>
+  <div class="a-stat"><span>{{ stats.hidden }}</span><p>مخفي</p></div>
+  <div class="a-stat"><span>{{ stats.men }}</span><p>عطور رجالي</p></div>
+  <div class="a-stat"><span>{{ stats.women }}</span><p>عطور حريمي</p></div>
+  <div class="a-stat"><span>{{ stats.new }}</span><p>وصل حديثاً (NEW)</p></div>
+</div>
+<div class="a-actions a-gap">
+  <a class="btn btn-gold" href="{{ url_for('admin.add_product') }}">+ منتج جديد</a>
+  <a class="btn btn-outline" href="{{ url_for('admin.products') }}">إدارة المنتجات</a>
+  <a class="btn btn-outline" href="{{ url_for('index') }}" target="_blank" rel="noopener">فتح الموقع</a>
+</div>
+{% endblock %}

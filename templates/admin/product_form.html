@@ -1,0 +1,65 @@
+{% extends "admin/shell.html" %}
+{% block title %}{{ 'تعديل ' ~ p.name if editing else 'منتج جديد' }}{% endblock %}
+{% block wrapclass %}a-narrow{% endblock %}
+{% block content %}
+<div class="a-top">
+  <h1 class="a-h1">{{ 'تعديل: ' ~ p.name if editing else 'منتج جديد' }}</h1>
+  <a class="btn btn-outline" href="{{ url_for('admin.products') }}">رجوع</a>
+</div>
+<form method="post" enctype="multipart/form-data" class="a-form">
+  <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+
+  <label>اسم المنتج
+    <input type="text" name="name" value="{{ p.name }}" maxlength="60" required>
+  </label>
+
+  {% if editing %}
+    <p class="a-note">الرابط: <code dir="ltr">/product/{{ p.slug }}</code> (ما بيتغيرش)</p>
+  {% else %}
+  <label>الرابط (slug) <small>حروف إنجليزي صغيرة وأرقام وشرطات. لو سيبته فاضي بيتعمل من الاسم الإنجليزي</small>
+    <input type="text" name="slug" value="{{ p.slug }}" dir="ltr" placeholder="new-perfume" maxlength="60">
+  </label>
+  {% endif %}
+
+  <label>القسم
+    <select name="category">
+      <option value="men" {{ 'selected' if p.category == 'men' }}>رجالي</option>
+      <option value="women" {{ 'selected' if p.category == 'women' }}>حريمي</option>
+    </select>
+  </label>
+
+  <label>وصف قصير <small>بيظهر في صفحة المنتج، لحد 200 حرف</small>
+    <textarea name="description" rows="2" maxlength="200" required>{{ p.description }}</textarea>
+  </label>
+
+  <label>وصف كامل <small>اختياري، لحد 1500 حرف</small>
+    <textarea name="full_description" rows="4" maxlength="1500">{{ p.full_description }}</textarea>
+  </label>
+
+  <fieldset>
+    <legend>الأسعار (جنيه)</legend>
+    <div class="a-prices" dir="ltr">
+      {% for size in ['30', '50', '100'] %}
+      <label>{{ size }}ml
+        <input type="number" name="price_{{ size }}" value="{{ p.prices[size] }}" min="1" max="100000" step="1" required inputmode="numeric">
+      </label>
+      {% endfor %}
+    </div>
+  </fieldset>
+
+  <label>الصورة <small>JPG أو PNG أو WebP (لحد {{ 6 }}MB). بتتصغّر وتتحول WebP تلقائياً عشان الموقع يفضل سريع</small>
+    {% if current_image %}<img class="a-current" src="{{ current_image }}" alt="الصورة الحالية" width="90" height="112">{% endif %}
+    <input type="file" name="image" accept="image/jpeg,image/png,image/webp">
+  </label>
+
+  <label>نوتات العطر <small>اختياري، افصل بينها بفاصلة. اكتب بس لو متأكد منها</small>
+    <input type="text" name="notes" value="{{ p.notes|join(', ') }}">
+  </label>
+
+  <label class="a-check"><input type="checkbox" name="published" {{ 'checked' if p.published }}> منشور على الموقع (لو مش متعلّم، بيتخفي)</label>
+  <label class="a-check"><input type="checkbox" name="new" {{ 'checked' if p.new }}> عليه شارة NEW</label>
+  <label class="a-check"><input type="checkbox" name="featured" {{ 'checked' if p.featured }}> يظهر في "DISCOVER YOUR SIGNATURE" بالصفحة الرئيسية</label>
+
+  <button class="btn btn-gold btn-wide" type="submit">حفظ</button>
+</form>
+{% endblock %}

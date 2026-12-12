@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% from "_macros.html" import card, section_head with context %}
+{% block title %}{{ p.name }} | ISYE Premium Perfume{% endblock %}
+{% block description %}{{ p.name }} by ISYE Premium Perfume. {{ p.description }} Available in 30ml, 50ml and 100ml from {{ currency }} {{ p.from_price }}.{% endblock %}
+{% block og_image %}{{ request.host_url.rstrip('/') ~ p.image_url }}{% endblock %}
+
+{% block content %}
+<section class="wrap product">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="{{ url_for('index') }}">Home</a>
+    <span aria-hidden="true">/</span>
+    <a href="{{ url_for(p.category) }}">{{ "Men" if p.category == 'men' else "Women" }}</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">{{ p.name }}</span>
+  </nav>
+
+  <div class="product-grid">
+    <div class="product-media">
+      <img src="{{ p.image_url }}"
+           alt="{{ p.name ~ ' perfume bottle' if p.has_image else p.name ~ ' (product image coming soon)' }}"
+           width="900" height="1125">
+      {% if p.new %}<span class="badge">NEW</span>{% endif %}
+    </div>
+
+    <div class="product-info">
+      <p class="eyebrow">{{ "MEN'S FRAGRANCE" if p.category == 'men' else "WOMEN'S FRAGRANCE" }}</p>
+      <h1>{{ p.name }}</h1>
+      <span class="rule rule-left" aria-hidden="true"></span>
+      <p class="product-desc">{{ p.description }}</p>
+      {% if p.full_description %}<p class="product-desc">{{ p.full_description }}</p>{% endif %}
+
+      {% if p.notes %}
+      <div class="notes">
+        <p class="label">Fragrance notes</p>
+        <p>{{ p.notes|join(', ') }}</p>
+      </div>
+      {% endif %}
+
+      <p class="label" id="size-label">Select size</p>
+      <div class="sizes" role="group" aria-labelledby="size-label">
+        {% for size in ['30', '50', '100'] %}
+        <button type="button" class="size-btn" data-size="{{ size }}" aria-pressed="{{ 'true' if size == '30' else 'false' }}">
+          <span class="size-ml">{{ size }}ml</span>
+          <span class="size-price">{{ currency }} {{ p.prices[size] }}</span>
+        </button>
+        {% endfor %}
+      </div>
+
+      <p class="price" aria-live="polite">
+        <span class="price-size" id="price-size">30ml</span>
+        <span class="price-value" id="price-value">{{ currency }} {{ p.prices['30'] }}</span>
+      </p>
+
+      <a class="btn btn-gold btn-wide" id="buy-now" href="{{ default_buy_link }}" target="_blank" rel="noopener">BUY NOW</a>
+      <p class="fine">WhatsApp opens with your selection ready. Review the message and send it to confirm availability.</p>
+      <p class="fine">Custom mixes are available upon request. <a href="{{ custom_wa_link }}" target="_blank" rel="noopener">Ask about custom mixes</a></p>
+    </div>
+  </div>
+  <script type="application/json" id="product-data">{{ product_json|tojson }}</script>
+</section>
+
+{% if related %}
+<section class="section section-alt">
+  <div class="wrap">
+    {{ section_head("YOU MAY ALSO LIKE") }}
+    <div class="grid">{% for r in related %}{{ card(r) }}{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}<script src="{{ url_for('static', filename='js/product.js') }}" defer></script>{% endblock %}

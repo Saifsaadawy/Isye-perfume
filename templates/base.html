@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}ISYE Premium Perfume{% endblock %}</title>
+  <meta name="description" content="{% block description %}ISYE Premium Perfume: men's and women's fragrances in 30ml, 50ml and 100ml. More than a scent. It's you.{% endblock %}">
+  <meta name="theme-color" content="#080808">
+  <meta property="og:site_name" content="ISYE Premium Perfume">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ self.title()|striptags }}">
+  <meta property="og:description" content="{{ self.description()|striptags }}">
+  <meta property="og:url" content="{{ request.url }}">
+  <meta property="og:image" content="{% block og_image %}{{ url_for('static', filename=logo or 'images/placeholder.svg', _external=True) }}{% endblock %}">
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/favicon.svg') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="announce">{{ announcement }}</div>
+
+  <header class="site-header" id="top">
+    <div class="wrap header-in">
+      <a class="brand" href="{{ url_for('index') }}" aria-label="ISYE Premium Perfume, home">
+        {% if logo %}
+          <img src="{{ url_for('static', filename=logo) }}" alt="ISYE Premium Perfume" height="44">
+        {% else %}
+          <span class="wordmark">ISYE</span><span class="wordmark-sub">PREMIUM PERFUME</span>
+        {% endif %}
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <a href="{{ url_for('index') }}" {% if request.path == '/' %}aria-current="page"{% endif %}>Home</a>
+        <a href="{{ url_for('men') }}" {% if request.path == '/men' %}aria-current="page"{% endif %}>Men</a>
+        <a href="{{ url_for('women') }}" {% if request.path == '/women' %}aria-current="page"{% endif %}>Women</a>
+        <a href="{{ url_for('index') }}#story">About</a>
+        <a class="ig" href="{{ instagram_url }}" target="_blank" rel="noopener" aria-label="ISYE on Instagram">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <p class="footer-brand">ISYE</p>
+        <p class="footer-sub">Premium Perfume</p>
+        <p class="footer-slogan">{{ slogan }}</p>
+      </div>
+      <nav aria-label="Footer">
+        <p class="footer-head">Explore</p>
+        <a href="{{ url_for('index') }}">Home</a>
+        <a href="{{ url_for('men') }}">Men</a>
+        <a href="{{ url_for('women') }}">Women</a>
+        <a href="{{ url_for('index') }}#custom">Custom mixes</a>
+      </nav>
+      <div>
+        <p class="footer-head">Contact</p>
+        <a href="{{ instagram_url }}" target="_blank" rel="noopener">Instagram @{{ instagram_handle }}</a>
+        <a href="{{ general_wa_link }}" target="_blank" rel="noopener">WhatsApp us</a>
+      </div>
+    </div>
+    <div class="wrap footer-base">
+      <p>&copy; {{ year }} ISYE Premium Perfume. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
